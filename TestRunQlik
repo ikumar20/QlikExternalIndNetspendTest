@@ -1,0 +1,9 @@
+
+          SELECT
+            "Partner System Name" as "DISTRIBUTOR_NAME",
+            Sum("30 Day Debit Active Count") as "DAA"
+    	FROM PROD.FINANCE.DEBIT_ACTIVE_ACCOUNTS_VW
+    	WHERE "Debit Active Month" >= CURRENT_DATE()-2
+    	GROUP BY
+            "Partner System Name";       
+        
